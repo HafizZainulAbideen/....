@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Islam</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            color: rgb(80, 255, 132);
+            overflow-x: hidden;
+            background-color: #000; /* Fallback */
+        }
+
+        /* 3D VIDEO BACKGROUND */
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.4) contrast(1.1);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* NAVBAR - Enhanced 3D Glass effect */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.7);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(76, 175, 80, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        nav h2 {
+            color: #4CAF50;
+            text-shadow: 0 0 15px rgba(76, 175, 80, 0.8);
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #4CAF50;
+            text-shadow: 0 0 10px #4CAF50;
+        }
+
+        /* SECTIONS - Added 3D Depth */
+        section {
+            padding: 100px 20px;
+            perspective: 1000px;
+        }
+
+        .card {
+            max-width: 1100px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 
+                        inset 0 0 20px rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotateX(2deg);
+            box-shadow: 0 35px 70px rgba(76, 175, 80, 0.15);
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+
+        h1, h2 {
+            color: #4CAF50;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        p {
+            line-height: 2;
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #e0e0e0;
+        }
+
+        /* VIDEOS - 3D Hover Effect */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 220px;
+            border-radius: 20px;
+            border: 2px solid rgba(76, 175, 80, 0.2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            transition: 0.4s;
+        }
+
+        iframe:hover {
+            transform: scale(1.05) translateZ(20px);
+            border-color: #4CAF50;
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.3);
+        }
+
+        /* IMAGE HOLDER - Interactive 3D */
+        .image-holder {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            padding: 60px 20px;
+        }
+
+        .img-box {
+            position: relative;
+            width: 320px;
+            height: 240px;
+            border-radius: 25px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            transition: 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.8s;
+        }
+
+        .overlay-text {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            color: #4CAF50;
+            font-weight: 700;
+            transform: translateZ(30px); /* 3D pop effect */
+        }
+
+        .img-box:hover {
+            transform: perspective(1000px) rotateY(10deg) rotateX(5deg) scale(1.08);
+            box-shadow: -10px 20px 50px rgba(76, 175, 80, 0.2);
+        }
+
+        .img-box:hover img {
+            transform: scale(1.2);
+        }
+
+        /* INSPIRATION CARDS - Floating 3D Animation */
+        .inspiration-box {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .alim-card {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 30px;
+            padding: 40px 25px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+            transition: 0.5s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .alim-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            background: rgba(76, 175, 80, 0.1);
+            border-color: #4CAF50;
+            animation-play-state: paused;
+        }
+
+        .alim-card img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #4CAF50;
+            box-shadow: 0 0 30px rgba(76, 175, 80, 0.4);
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER & CONTACT */
+        footer {
+            margin-top: 100px;
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #000, #0a1a1f);
+            border-top: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        #contact .card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(0,0,0,0.4));
+        }
+
+        /* LIGHTBOX */
+        #lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        #lightbox img {
+            max-width: 85%;
+            max-height: 85%;
+            border-radius: 15px;
+            border: 3px solid #4CAF50;
+            box-shadow: 0 0 50px rgba(76, 175, 80, 0.5);
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media(max-width:768px) {
+            nav { padding: 10px 20px; }
+            nav ul { display: none; } /* Simplified for demo */
+            .card { padding: 25px; margin: 10px; }
+            h1 { font-size: 24px; }
+            p { font-size: 16px; }
+        }
+
+
+        .truth-section{
+  padding: 60px 20px;
+  text-align: center;
+  color: rgb(12, 51, 20);
+  background: rgba(0,0,0,0.5);
+}
+
+.truth-section h2{
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.truth-section p{
+  font-size: 18px;
+  line-height: 1.6;
+}
+.kalima{
+  text-align: center;
+  padding: 90px 20px;
+  color: rgb(18, 71, 7);
+  font-family: 'Amiri', serif;
+  direction: rtl;
+  background: rgba(0,0,0,0.5);
+}
+
+.shahadah{
+  font-size: 44px;
+  margin-bottom: 30px;
+  line-height: 1.8;
+}
+
+.durood{
+  font-size: 32px;
+  opacity: 0.9;
+}
+
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="videos/coverr-milky-way-astronomy-9712/1080p.mp4" type="video/mp4">
+    </video>
+
+    <nav>
+        <h2>Welcome to Islam</h2>
+        <ul>
+            <li><a href="#intro">Intro</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#aqeedah">Aqeedah</a></li>
+            <li><a href="#reverts">Reverts</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+<section class="kalima">
+  <p class="shahadah" style="background-color: rgb(13, 32, 13);">
+    لَا إِلٰهَ إِلَّا اللَّهُ  
+    مُحَمَّدٌ رَسُولُ اللَّهِ
+  </p>
+
+  <p class="durood">
+    اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ  
+    وَعَلٰى آلِ مُحَمَّدٍ
+  </p>
+</section>
+
+
+
+
+    <section id="intro">
+        <div class="card">
+            <h1>Welcome to Islam</h1>
+            <p>Islam is the religion of peace, submission to one God (Allah), and complete guidance for humanity. It is not only a belief system but a complete way of life that teaches justice, mercy, compassion, honesty, patience, and respect for all mankind.</p>
+            <p>Islam calls people towards the worship of Allah alone, without partners, idols or intermediaries. It provides clear answers about the purpose of life, life after death, and accountability.</p>
+            <p>Our goal is to present Islam in its pure form, free from misconceptions, through authentic sources Qur’an and Sunnah, using wisdom, love, and dialogue.</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="card">
+            <h2>About Us</h2>
+            <p>Welcome to Islam is an Islamic dawah initiative dedicated to spreading the true message of Islam. We aim to educate Muslims and non-Muslims alike about Islamic beliefs, morals, and values.</p>
+            <p>Our work focuses on explaining Islamic Aqeedah (beliefs), answering common questions, and sharing real-life stories of people who accepted Islam.</p>
+            <p>We believe dawah should be done with kindness, patience, and wisdom, as taught by Prophet Muhammad ﷺ. This platform is created for learning, reflection, and spiritual growth.</p>
+        </div>
+    </section>
+
+    <section id="aqeedah">
+        <div class="card">
+            <h2>Islamic Aqeedah Videos</h2>
+            <div class="video-grid">
+                <iframe src="https://www.youtube.com/embed/d4l79H1LrVs"></iframe>
+                <iframe src="https://www.youtube.com/embed/Ljv4u6iX1Xk"></iframe>
+                <iframe src="https://www.youtube.com/embed/N9CnZEIfh_Y"></iframe>
+                <iframe src="https://www.youtube.com/embed/Av9Jj9mAvcM"></iframe>
+                <iframe src="https://www.youtube.com/embed/Txeowk8oL68"></iframe>
+                <iframe src="https://www.youtube.com/embed/-wRb_UfjvmQ"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="reverts">
+        <div class="card">
+            <h2>People Who Accepted Islam</h2>
+            <div class="video-grid">
+                <iframe src="https://www.youtube.com/embed/xMvvjcUwjNw"></iframe>
+                <iframe src="https://www.youtube.com/embed/VT-7Jdpgymw"></iframe>
+                <iframe src="https://www.youtube.com/embed/MI8NOt6iOd0?feature=share"></iframe>
+                <iframe src="https://www.youtube.com/embed/IBXTgcJae1s"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="image-holder">
+        <div class="img-box" onclick="openImg(this)">
+            <img src="https://dawateislamimidlands.net/wp-content/uploads/2025/09/im-1.jpg" alt="Islam Image 1">
+            <div class="overlay-text"></div>
+        </div>
+        <div class="img-box" onclick="openImg(this)">
+            <img src="https://dawateislamimidlands.net/wp-content/uploads/2025/09/im-2.jpg" alt="Islam Image 2">
+            <div class="overlay-text">Spiritual Growth</div>
+        </div>
+        <div class="img-box" onclick="openImg(this)">
+            <img src="https://dawateislamimidlands.net/wp-content/uploads/2025/09/im-3.jpg" alt="Islam Image 3">
+            <div class="overlay-text">The Message</div>
+        </div>
+    </div>
+
+    <section class="inspiration">
+        <h2>Our Inspiration</h2>
+        <div class="inspiration-box">
+            <div class="alim-card">
+                <img src="data:image/jpeg;base64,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" alt="Alim">
+                <h3>Maulana Usman Madani</h3>
+                <p>Dedicated to spreading knowledge and wisdom of the Deen.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="card">
+            <h2>Contact Us</h2>
+            <p><b>Mobile:</b> +91 9427727862</p>
+            <p><b>Email:</b> welcome.to.islam@email.com</p>
+            <p><b>Location:</b> Dayadara Village</p>
+            <p><b>@Devloped By:</b> Zain Al Abideen Hanafi</p>
+
+
+        </div>
+    </section>
+
+    <div id="lightbox" onclick="closeImg()">
+        <img id="lightbox-img">
+    </div>
+
+    <script>
+        function openImg(el) {
+            const img = el.querySelector('img').src;
+            document.getElementById('lightbox-img').src = img;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function closeImg() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
